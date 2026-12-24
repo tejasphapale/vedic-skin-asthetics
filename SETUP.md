@@ -1,4 +1,4 @@
-# Vedic Skin Aesthetics — Setup Guide
+# Vedic Skin Aesthetics — Setup Guide for vercel
 
 ## 1. Install & run
 
