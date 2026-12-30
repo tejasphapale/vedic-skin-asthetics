@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Navbar } from './components/Navbar'
 import { AnimatePresence, motion } from 'framer-motion'
 import { AdminAuthProvider, useAdminAuth } from './admin/AdminAuthContext'
 import AdminLogin from './admin/Login'
@@ -120,12 +121,23 @@ function AnimatedRoutes() {
   )
 }
 
+// The navbar uses position:fixed, which breaks inside the route-transition
+// motion.div (its transform becomes the containing block). Render it outside
+// the animated subtree so it stays fixed while scrolling. Admin pages have
+// their own layout and never show the public navbar.
+function PublicNavbar() {
+  const { pathname } = useLocation()
+  if (pathname.startsWith('/admin')) return null
+  return <Navbar />
+}
+
 export default function App() {
   return (
     <AdminAuthProvider>
       <Seo />
       <SiteLoader />
       <PublicChatbot />
+      <PublicNavbar />
       <AnimatedRoutes />
     </AdminAuthProvider>
   )

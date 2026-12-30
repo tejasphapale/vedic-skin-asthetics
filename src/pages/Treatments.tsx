@@ -35,11 +35,11 @@ export default function Treatments() {
 
   return (
     <PageShell>
-      <section className="pt-40 pb-16 bg-cream">
+      <section className="pt-12 pb-14 md:pt-16 bg-cream">
         <div className="container-x text-center">
           <Reveal>
             <p className="eyebrow mb-4">Our Services</p>
-            <h1 className="font-serif text-5xl md:text-6xl text-dark leading-tight">Treatments & Services</h1>
+            <h1 className="font-serif text-fluid-display text-dark">Treatments & Services</h1>
             <div className="hairline mt-6" />
             <p className="mt-6 text-coal max-w-2xl mx-auto leading-relaxed">
               Personalised care across skin, hair, cosmetology and nutrition — every plan tailored to you.

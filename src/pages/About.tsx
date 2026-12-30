@@ -12,11 +12,11 @@ export default function About() {
   return (
     <PageShell>
       {/* Page header */}
-      <section className="relative pt-40 pb-20 bg-cream">
+      <section className="relative pt-12 pb-16 md:pt-16 bg-cream">
         <div className="container-x text-center">
           <Reveal>
             <p className="eyebrow mb-4">About Us</p>
-            <h1 className="font-serif text-5xl md:text-6xl text-dark">{s?.clinic_name ?? 'Vedic Skin Aesthetics'}</h1>
+            <h1 className="font-serif text-fluid-display text-dark">{s?.clinic_name ?? 'Vedic Skin Aesthetics'}</h1>
             <p className="mt-5 text-coal max-w-2xl mx-auto leading-relaxed">
               A professional skin aesthetics, cosmetology, trichology and nutrition clinic built on
               personalised, honest client care.
@@ -29,7 +29,9 @@ export default function About() {
       <section className="section-padding !pt-10 bg-white">
         <div className="container-x grid md:grid-cols-2 gap-14 items-center">
           <Reveal>
-            <img src={images[0]?.image_url} alt="Clinic" className="w-full h-[420px] object-cover" />
+            <div className="overflow-hidden rounded-3xl">
+              <img src={images[0]?.image_url} alt="Clinic" className="w-full h-[380px] md:h-[440px] object-cover" />
+            </div>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 className="font-serif text-3xl md:text-4xl text-dark leading-tight">Our Vision</h2>

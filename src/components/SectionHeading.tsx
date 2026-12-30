@@ -20,7 +20,7 @@ export function SectionHeading({
   return (
     <Reveal className={center ? 'text-center' : 'text-left'}>
       {eyebrow && <p className={`eyebrow mb-4 ${dark ? '!text-gold' : ''}`}>{eyebrow}</p>}
-      <h2 className={`font-serif text-4xl md:text-5xl leading-[1.15] tracking-tight text-balance ${dark ? 'text-cream' : 'text-dark'}`}>
+      <h2 className={`font-serif text-fluid-h2 text-balance ${dark ? 'text-cream' : 'text-dark'}`}>
         {title}
       </h2>
       <div className={`mt-5 ${center ? 'flex justify-center' : 'flex justify-start'}`}>

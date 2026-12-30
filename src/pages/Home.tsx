@@ -14,13 +14,11 @@ import {
   Route,
   Star,
   CheckCircle2,
-  MessageCircle,
 } from 'lucide-react'
 import { PageShell } from '../layouts/PageShell'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { useSiteData } from '../context/SiteDataContext'
-import { OPEN_CHAT_EVENT } from '../components/Chatbot'
 import type { TreatmentCategory } from '../types'
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -86,14 +84,14 @@ export default function Home() {
         {/* ambient glows */}
         <div
           className="absolute -top-40 -right-40 w-[560px] h-[560px] rounded-full opacity-40 blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #B89450 0%, transparent 65%)' }}
+          style={{ background: 'radial-gradient(circle, #A89F8C 0%, transparent 65%)' }}
         />
         <div
           className="absolute -bottom-40 -left-40 w-[480px] h-[480px] rounded-full opacity-30 blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #1E4D3B 0%, transparent 65%)' }}
+          style={{ background: 'radial-gradient(circle, #5C6B56 0%, transparent 65%)' }}
         />
 
-        <div className="container-x relative grid lg:grid-cols-2 gap-14 items-center min-h-[100svh] pt-32 pb-20 md:pt-36 md:pb-24">
+        <div className="container-x relative grid lg:grid-cols-2 gap-14 items-center min-h-[88svh] pt-10 pb-16 md:pt-14 md:pb-20">
           {/* Copy */}
           <motion.div style={{ y: copyY, opacity: heroFade }}>
             <motion.div
@@ -103,14 +101,14 @@ export default function Home() {
               className="flex items-center gap-4 mb-7"
             >
               <span className="h-px w-12 bg-gold" />
-              <p className="eyebrow">Vedic Skin Aesthetics</p>
+              <p className="eyebrow">Skin · Hair · Aesthetics</p>
             </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 36 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.1, ease }}
-              className="font-serif text-5xl sm:text-6xl xl:text-[4.4rem] text-dark leading-[1.06] tracking-tight text-balance"
+              className="font-serif text-fluid-display text-dark text-balance"
             >
               Reveal Your Natural Beauty.
               <span className="block italic text-gradient-gold mt-2">
@@ -135,15 +133,11 @@ export default function Home() {
               transition={{ duration: 0.9, delay: 0.45, ease }}
               className="mt-10 flex flex-wrap gap-4"
             >
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent(OPEN_CHAT_EVENT))}
-                className="btn-primary"
-              >
-                Book Your Consultation <MessageCircle size={16} />
-              </button>
+              <Link to="/appointment" className="btn-primary">
+                Book an Appointment <CalendarCheck size={16} />
+              </Link>
               <Link to="/treatments" className="btn-outline">
-                Explore Our Care
+                Explore Treatments
               </Link>
             </motion.div>
 
@@ -375,7 +369,7 @@ export default function Home() {
                         <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-dark/15 transition-opacity duration-500 group-hover:via-dark/70" />
                       </>
                     ) : (
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary via-[#2A5240] to-dark" />
+                      <div className="absolute inset-0 bg-gradient-to-br from-primary via-[#5C6B56] to-dark" />
                     )}
                     <div className="relative p-7 flex flex-col h-full">
                       <div className="flex items-center justify-between">
@@ -494,7 +488,7 @@ export default function Home() {
           className="absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 20% 30%, #B89450 0%, transparent 40%), radial-gradient(circle at 80% 70%, #1E4D3B 0%, transparent 40%)',
+              'radial-gradient(circle at 20% 30%, #A89F8C 0%, transparent 40%), radial-gradient(circle at 80% 70%, #5C6B56 0%, transparent 40%)',
           }}
         />
         <div className="container-x relative">
@@ -579,7 +573,7 @@ export default function Home() {
       <section className="section-padding bg-white relative overflow-hidden">
         <div
           className="absolute -top-32 -right-32 w-[420px] h-[420px] rounded-full opacity-[0.05] blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #1E4D3B 0%, transparent 65%)' }}
+          style={{ background: 'radial-gradient(circle, #5C6B56 0%, transparent 65%)' }}
         />
         <div className="container-x grid lg:grid-cols-2 gap-14 items-start">
           <Reveal className="lg:sticky lg:top-36">

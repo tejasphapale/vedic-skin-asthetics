@@ -1,7 +1,6 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import { DUMMY_DATA } from '../data/dummy'
 import type {
-  Appointment,
   Award,
   ClinicSettings,
   DoctorProfile,
@@ -87,18 +86,103 @@ export async function fetchSiteData(): Promise<SiteData> {
   }
 }
 
-export async function submitAppointment(payload: Omit<Appointment, 'id' | 'status' | 'notes' | 'created_at'>) {
+export interface BookingPayload {
+  full_name: string
+  mobile: string
+  email: string
+  treatment_type: string
+  preferred_doctor?: string
+  preferred_date: string
+  preferred_time: string
+  message: string
+  /** Intake channel — 'website_form' (default) or 'website_chatbot'. */
+  source?: string
+  /** Required true for chatbot bookings; the RPC enforces it server-side. */
+  consent?: boolean
+  /** Honeypot — must stay empty; bots that fill it are silently discarded. */
+  company?: string
+}
+
+export interface BookingResult {
+  ok: boolean
+  bookingRef?: string
+  error?: string
+}
+
+export async function submitAppointment(payload: BookingPayload): Promise<BookingResult> {
   if (!supabase) {
-    // Demo mode: pretend success, log locally.
-    console.info('[demo] appointment enquiry:', payload)
-    return { ok: true as const }
+    // Never fake a successful booking — the patient must see a real error.
+    return { ok: false, error: 'Booking service is not configured' }
+  }
+
+  // Preferred path: SECURITY DEFINER RPC — validates server-side, applies
+  // the honeypot rule and returns the booking reference without exposing
+  // SELECT on appointments to the anon role.
+  const { data: ref, error: rpcError } = await supabase.rpc('submit_booking', {
+    p_full_name: payload.full_name,
+    p_mobile: payload.mobile.replace(/\s/g, ''),
+    p_email: payload.email || '',
+    p_treatment_type: payload.treatment_type,
+    p_preferred_date: payload.preferred_date || null,
+    p_preferred_time: payload.preferred_time || '',
+    p_message: payload.message || '',
+    p_preferred_doctor: payload.preferred_doctor || '',
+    p_honeypot: payload.company || '',
+    p_source: payload.source || 'website_form',
+    p_consent: payload.consent === true,
+  })
+  if (!rpcError) {
+    return { ok: true, bookingRef: typeof ref === 'string' ? ref : undefined }
+  }
+  // Function missing (migrations not yet applied) → legacy direct insert.
+  if (rpcError.code !== 'PGRST202') {
+    return { ok: false, error: rpcError.message }
   }
   const { error } = await supabase.from('appointments').insert({
-    ...payload,
+    full_name: payload.full_name,
+    mobile: payload.mobile,
+    email: payload.email || '',
+    treatment_type: payload.treatment_type,
+    preferred_doctor: payload.preferred_doctor || '',
     preferred_date: payload.preferred_date || null,
+    preferred_time: payload.preferred_time || '',
+    message: payload.message || '',
+    company: '',
+    booking_source: payload.source || 'website_form',
     status: 'pending',
   })
-  return error ? { ok: false as const, error: error.message } : { ok: true as const }
+  return error ? { ok: false, error: error.message } : { ok: true }
+}
+
+// ---------- Booking status lookup (chatbot contract) ----------
+
+export interface BookingStatus {
+  found: boolean
+  booking_ref?: string
+  status?: 'pending' | 'confirmed' | 'rejected' | 'completed' | 'alternative_proposed' | 'cancelled'
+  treatment_type?: string
+  preferred_doctor?: string
+  preferred_date?: string | null
+  preferred_time?: string | null
+  proposed_date?: string | null
+  proposed_time?: string | null
+  booking_source?: string
+  updated_at?: string
+}
+
+/**
+ * Look up a booking's clinic-side status. Requires BOTH the booking
+ * reference and the patient's mobile number — the RPC returns only a
+ * sanitized subset, never internal notes or staff data.
+ */
+export async function getBookingStatus(bookingRef: string, mobile: string): Promise<BookingStatus> {
+  if (!supabase) return { found: false }
+  const { data, error } = await supabase.rpc('booking_status', {
+    p_ref: bookingRef,
+    p_mobile: mobile.replace(/\s/g, ''),
+  })
+  if (error || !data) return { found: false }
+  return data as BookingStatus
 }
 
 // ---------- Admin helpers ----------

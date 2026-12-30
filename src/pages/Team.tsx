@@ -9,11 +9,11 @@ export default function Team() {
 
   return (
     <PageShell>
-      <section className="pt-40 pb-20 bg-cream">
+      <section className="pt-12 pb-16 md:pt-16 bg-cream">
         <div className="container-x text-center">
           <Reveal>
             <p className="eyebrow mb-4">Our Team</p>
-            <h1 className="font-serif text-5xl md:text-6xl text-dark">Meet the People Behind Your Care</h1>
+            <h1 className="font-serif text-fluid-display text-dark">Meet the People Behind Your Care</h1>
             <p className="mt-5 text-coal max-w-2xl mx-auto leading-relaxed">
               A small, dedicated team focused on personalised attention and professional guidance.
             </p>

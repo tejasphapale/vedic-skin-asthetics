@@ -28,11 +28,11 @@ export default function Gallery() {
 
   return (
     <PageShell>
-      <section className="pt-40 pb-16 bg-cream">
+      <section className="pt-12 pb-14 md:pt-16 bg-cream">
         <div className="container-x text-center">
           <Reveal>
             <p className="eyebrow mb-4">Gallery</p>
-            <h1 className="font-serif text-5xl md:text-6xl text-dark">Our Clinic & Team</h1>
+            <h1 className="font-serif text-fluid-display text-dark">Our Clinic & Team</h1>
             <p className="mt-5 text-coal max-w-2xl mx-auto">A look inside our warm, welcoming space.</p>
           </Reveal>
         </div>

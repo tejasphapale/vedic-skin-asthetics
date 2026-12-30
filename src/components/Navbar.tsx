@@ -66,11 +66,12 @@ export function Navbar() {
   const canHover = typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50">
-      {/* Scroll progress */}
+    <>
+    <header>
+      {/* Scroll progress — fixed to the viewport's top edge */}
       <motion.div
         style={{ scaleX: progress }}
-        className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-gold via-primary to-gold origin-left z-10"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-gold via-primary to-gold origin-left z-[60]"
       />
       {/* Top utility bar */}
       <div className="hidden md:block bg-dark text-cream/80">
@@ -90,13 +91,16 @@ export function Navbar() {
           </div>
         </div>
       </div>
+    </header>
 
-      {/* Floating pill nav */}
-      <div className="px-4 pt-3">
+    {/* Floating pill nav — sibling of <header> so sticky isn't constrained
+        to the contact bar's height. -top-3 cancels the pt-3 gap so the
+        pill's own top edge lands exactly at top:0 once stuck. */}
+    <div className="sticky -top-3 z-50 px-4 pt-3">
         <div
           className={`mx-auto max-w-6xl flex items-center justify-between rounded-full border px-4 md:px-6 transition-all duration-500 ${
             scrolled
-              ? 'bg-cream/95 backdrop-blur-xl border-gold/30 shadow-[0_10px_40px_rgba(53,41,31,0.14)] py-2'
+              ? 'bg-cream/95 backdrop-blur-xl border-gold/30 shadow-[0_10px_40px_rgba(36,39,34,0.14)] py-2'
               : 'bg-cream/85 backdrop-blur-lg border-gold/20 shadow-lg py-2.5'
           }`}
         >
@@ -231,9 +235,8 @@ export function Navbar() {
             {open ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
-      </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu — inside the sticky wrapper so it stays with the navbar */}
       <AnimatePresence>
         {open && (
           <motion.nav
@@ -241,7 +244,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden mx-4 mt-2 rounded-3xl bg-cream/95 backdrop-blur-xl border border-gold/25 shadow-2xl overflow-hidden"
+            className="lg:hidden mt-2 rounded-3xl bg-cream/95 backdrop-blur-xl border border-gold/25 shadow-2xl overflow-hidden"
           >
             <div className="px-6 py-5 flex flex-col max-h-[75vh] overflow-y-auto">
               <p className="text-[10px] tracking-[0.3em] uppercase text-bronze mb-2">Treatments</p>
@@ -297,6 +300,7 @@ export function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </div>
+    </>
   )
 }

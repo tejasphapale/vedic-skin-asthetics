@@ -18,13 +18,17 @@ export default function Appointment() {
     mobile: '',
     email: '',
     treatment_type: params.get('treatment') ?? '',
+    preferred_doctor: '',
     preferred_date: '',
     preferred_time: '',
     message: '',
+    company: '', // honeypot — must remain empty
   })
+  const [consent, setConsent] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
+  const [bookingRef, setBookingRef] = useState('')
 
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -36,6 +40,7 @@ export default function Appointment() {
     if (form.email && !/^\S+@\S+\.\S+$/.test(form.email)) e.email = 'Enter a valid email address'
     if (!form.treatment_type) e.treatment_type = 'Please select a consultation type'
     if (!form.preferred_date) e.preferred_date = 'Preferred date is required'
+    if (!consent) e.consent = 'Please confirm you agree to share your details'
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -46,6 +51,7 @@ export default function Appointment() {
     setStatus('loading')
     const res = await submitAppointment(form)
     if (res.ok) {
+      setBookingRef(res.bookingRef ?? '')
       setStatus('success')
     } else {
       setStatus('error')
@@ -65,7 +71,7 @@ export default function Appointment() {
   if (status === 'success') {
     return (
       <PageShell>
-        <section className="pt-40 pb-32 bg-cream">
+        <section className="pt-16 pb-24 bg-cream">
           <div className="container-x max-w-xl text-center">
             <motion.div
               initial={{ scale: 0.6, opacity: 0 }}
@@ -76,6 +82,11 @@ export default function Appointment() {
               <CheckCircle2 size={44} className="text-primary" />
             </motion.div>
             <h1 className="font-serif text-4xl text-dark mt-6">Enquiry Received</h1>
+            {bookingRef && (
+              <p className="mt-3 inline-block rounded-lg border border-gold/40 bg-white px-4 py-1.5 font-mono text-sm tracking-wider text-primary">
+                Booking reference: {bookingRef}
+              </p>
+            )}
             <p className="mt-4 text-coal leading-relaxed">
               Thank you, {form.full_name}. Your appointment enquiry has been received. Our team will
               contact you shortly to confirm your appointment. This is an enquiry request and will be
@@ -93,12 +104,12 @@ export default function Appointment() {
 
   return (
     <PageShell>
-      <section className="pt-36 pb-24 bg-cream">
-        <div className="container-x grid lg:grid-cols-5 gap-14">
+      <section className="pt-12 pb-20 md:pt-16 md:pb-24 bg-cream">
+        <div className="container-x grid lg:grid-cols-5 gap-12">
           {/* Form */}
           <Reveal className="lg:col-span-3">
             <img src="/images/vedic-skin-aesthetics-logo.png" alt="Vedic Skin Aesthetics" className="h-16 w-auto mb-8" />
-            <h1 className="font-serif text-4xl md:text-5xl text-dark">Book Your Appointment</h1>
+            <h1 className="font-serif text-fluid-display text-dark">Book Your Appointment</h1>
             <p className="mt-4 text-coal leading-relaxed">
               Share your details and our team will reach out to confirm your slot. Appointments are
               confirmed by the clinic — this form sends an enquiry request.
@@ -110,7 +121,7 @@ export default function Appointment() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-10 space-y-5" noValidate>
+            <form onSubmit={handleSubmit} className="card mt-10 p-6 md:p-9 space-y-5" noValidate>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label className="label-field">Full Name *</label>
@@ -136,6 +147,14 @@ export default function Appointment() {
                 </select>
                 {errors.treatment_type && <p className="text-red-600 text-xs mt-1">{errors.treatment_type}</p>}
               </div>
+              <div>
+                <label className="label-field">Preferred Doctor <span className="text-muted font-normal">(optional)</span></label>
+                <select name="preferred_doctor" className="input-field" value={form.preferred_doctor} onChange={set('preferred_doctor')}>
+                  <option value="">No preference</option>
+                  {data.doctor?.name && <option value={data.doctor.name}>{data.doctor.name}</option>}
+                  {data.team.map((m) => <option key={m.id} value={m.name}>{m.name}{m.designation ? ` — ${m.designation}` : ''}</option>)}
+                </select>
+              </div>
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label className="label-field">Preferred Date *</label>
@@ -154,6 +173,24 @@ export default function Appointment() {
                 <label className="label-field">Additional Message</label>
                 <textarea name="message" rows={4} className="input-field" value={form.message} onChange={set('message')} placeholder="Tell us about your concern…" />
               </div>
+              {/* Honeypot — hidden from humans, bots fill it and get silently discarded */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="company">Company</label>
+                <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" value={form.company} onChange={set('company')} />
+              </div>
+              <label className="flex items-start gap-3 text-sm text-coal cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-primary"
+                />
+                <span>
+                  I agree to share my details with Vedic Skin Aesthetics so the clinic can contact me
+                  about this appointment enquiry. <span className="text-red-600">*</span>
+                </span>
+              </label>
+              {errors.consent && <p className="text-red-600 text-xs">{errors.consent}</p>}
               <button type="submit" disabled={status === 'loading'} className="btn-primary w-full sm:w-auto disabled:opacity-60">
                 {status === 'loading' ? 'Sending…' : 'Request Appointment'}
               </button>

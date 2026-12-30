@@ -14,7 +14,7 @@ export default function TreatmentDetail() {
 
   return (
     <PageShell>
-      <section className="pt-32 pb-16 bg-cream">
+      <section className="pt-12 pb-14 md:pt-16 bg-cream">
         <div className="container-x">
           <Reveal>
             <Link to="/treatments" className="text-xs tracking-widest uppercase text-primary hover:text-dark">← All Treatments</Link>

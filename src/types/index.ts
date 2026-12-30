@@ -61,11 +61,14 @@ export interface Appointment {
   mobile: string
   email: string
   treatment_type: string
+  preferred_doctor?: string
   preferred_date: string
   preferred_time: string
   message: string
   status: AppointmentStatus
   notes: string
+  booking_ref?: string
+  company?: string
   created_at: string
 }
 

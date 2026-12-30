@@ -163,6 +163,8 @@ export function Chatbot() {
         preferred_date: b.dateIso ?? '',
         preferred_time: b.time,
         message: b.message,
+        source: 'website_chatbot',
+        consent: true, // user explicitly tapped "Confirm Booking" after reviewing details
       })
       if (res.ok) {
         push(
@@ -293,7 +295,7 @@ export function Chatbot() {
       case 'time': {
         b.time = text
         stepRef.current = 'message'
-        botSay('Almost done — anything specific you would like us to know? (Type "skip" if nothing.)', [], 500)
+        botSay('Almost done — anything specific you would like us to know?', ['Skip'], 500)
         return
       }
       case 'message': {
@@ -303,7 +305,7 @@ export function Chatbot() {
           ? new Date(b.dateIso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
           : 'Flexible'
         botSay(
-          `Please confirm your booking:\n\nName: ${b.name}\nMobile: ${b.mobile}\nConsultation: ${b.treatment}\nDate: ${dateLabel}\nTime: ${b.time}${b.message ? `\nNote: ${b.message}` : ''}`,
+          `Please confirm your booking:\n\nName: ${b.name}\nMobile: ${b.mobile}\nConsultation: ${b.treatment}\nDate: ${dateLabel}\nTime: ${b.time}${b.message ? `\nNote: ${b.message}` : ''}\n\nBy tapping "Confirm Booking" you agree to be contacted by Vedic Skin Aesthetics regarding this appointment enquiry.`,
           ['Confirm Booking', 'Start Over'],
           600,
         )

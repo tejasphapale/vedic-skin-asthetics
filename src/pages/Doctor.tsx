@@ -11,7 +11,7 @@ export default function Doctor() {
   if (!d) {
     return (
       <PageShell>
-        <section className="section-padding pt-40 text-center">
+        <section className="section-padding pt-24 text-center">
           <h1 className="font-serif text-4xl text-dark">Doctor profile coming soon</h1>
         </section>
       </PageShell>
@@ -20,7 +20,7 @@ export default function Doctor() {
 
   return (
     <PageShell>
-      <section className="section-padding bg-cream">
+      <section className="pt-12 pb-16 md:pt-16 md:pb-20 bg-cream">
         <div className="container-x grid md:grid-cols-2 gap-16 items-start">
           <Reveal>
             <div className="relative max-w-md mx-auto md:mx-0">
@@ -36,7 +36,7 @@ export default function Doctor() {
           <div>
             <Reveal>
               <p className="eyebrow mb-4">About the Doctor</p>
-              <h1 className="font-serif text-4xl md:text-5xl text-dark">{d.name}</h1>
+              <h1 className="font-serif text-fluid-display text-dark">{d.name}</h1>
               <div className="flex flex-wrap gap-2 mt-5">
                 {d.credentials.map((c) => (
                   <span key={c} className="text-[11px] tracking-[0.18em] uppercase bg-white border border-gold/40 text-dark px-4 py-1.5 rounded-full">{c}</span>
