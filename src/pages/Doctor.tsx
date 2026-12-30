@@ -23,9 +23,9 @@ export default function Doctor() {
       <section className="pt-12 pb-16 md:pt-16 md:pb-20 bg-cream">
         <div className="container-x grid md:grid-cols-2 gap-16 items-start">
           <Reveal>
-            <div className="relative max-w-md mx-auto md:mx-0">
-              <div className="absolute -inset-4 border border-gold/40 -translate-x-4 translate-y-4 rounded-3xl" />
-              <img src={d.photo_url || '/images/dr_samiksha_website_portrait_4x5.jpg'} alt={d.name} className="relative w-full aspect-[3/4] object-cover object-top rounded-3xl" />
+            <div className="relative w-full max-w-[360px] mx-auto md:mx-0">
+              <div className="absolute -inset-3 border border-gold/40 -translate-x-3 translate-y-3 rounded-[1.5rem]" />
+              <img src="/images/dr_samiksha_website_portrait_4x5.jpg" alt={d.name} className="relative w-full aspect-[4/5] object-cover object-[center_25%] rounded-[1.5rem] shadow-lg" />
               <div className="absolute bottom-0 inset-x-0 bg-dark/85 backdrop-blur-sm text-cream p-6 rounded-b-3xl">
                 <h2 className="font-serif text-3xl">{d.name}</h2>
                 <p className="text-gold text-xs tracking-widest uppercase mt-1">Lead Consultant</p>

@@ -461,50 +461,48 @@ export default function Home() {
       </section>
 
       {/* ============ DOCTOR ============ */}
-      <section className="section-padding bg-cream">
-        <div className="container-x grid md:grid-cols-2 gap-16 items-center">
-          <Reveal className="relative order-2 md:order-1">
-            <div className="relative max-w-md mx-auto">
-              <div className="absolute -inset-4 border border-gold/40 -translate-x-4 translate-y-4 rounded-3xl" />
+      <section className="py-14 md:py-16 bg-cream">
+        <div className="container-x grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+          <Reveal className="order-2 md:order-1">
+            <div className="w-full max-w-[340px] mx-auto md:mx-0 rounded-[1.5rem] overflow-hidden shadow-lg ring-1 ring-dark/5">
               <img
-                src={data.doctor?.photo_url || '/images/dr_samiksha_website_portrait_4x5.jpg'}
-                alt={data.doctor?.name ?? 'Doctor'}
-                className="relative w-full aspect-[3/4] object-cover rounded-3xl"
+                src="/images/dr_samiksha_website_portrait_4x5.jpg"
+                alt={data.doctor?.name ?? 'Drx Samiksha Godge'}
+                className="w-full aspect-[4/5] object-cover object-[center_25%]"
                 loading="lazy"
               />
-              <div className="absolute -bottom-6 -right-4 md:-right-8 bg-primary text-cream px-7 py-5 rounded-2xl shadow-xl">
-                <p className="font-serif text-2xl leading-none">{data.doctor?.name ?? 'Drx Samiksha Godge'}</p>
-                <p className="text-[10px] tracking-[0.25em] uppercase mt-2 text-gold">Lead Consultant</p>
-              </div>
             </div>
           </Reveal>
           <Reveal delay={0.15} className="order-1 md:order-2">
-            <p className="eyebrow mb-4">Your Specialist</p>
-            <h2 className="font-serif text-4xl md:text-5xl text-dark leading-[1.15]">
+            <p className="eyebrow mb-4">Meet Our Specialist</p>
+            <h2 className="font-serif text-fluid-h2 text-dark leading-[1.15]">
               {data.doctor?.name ?? 'Drx Samiksha Godge'}
             </h2>
+            <p className="mt-2 text-xs tracking-[0.22em] uppercase text-primary font-semibold">
+              Lead Consultant · Skin · Hair · Nutrition
+            </p>
             <div className="flex flex-wrap gap-2 mt-6">
-              {(data.doctor?.credentials ?? []).map((c) => (
+              {(data.doctor?.credentials?.length ? data.doctor.credentials : ['B. Pharmacy', 'Cosmetologist', 'Trichologist', 'Nutritionist']).map((c) => (
                 <span
                   key={c}
-                  className="text-[11px] tracking-[0.2em] uppercase border border-gold/40 px-3.5 py-1.5 text-coal bg-white"
+                  className="text-[11px] tracking-[0.18em] uppercase border border-gold/50 px-3.5 py-1.5 text-coal bg-white rounded-full"
                 >
                   {c}
                 </span>
               ))}
             </div>
-            <p className="mt-6 text-coal leading-relaxed">{data.doctor?.bio}</p>
+            <p className="mt-6 text-coal leading-relaxed max-w-lg">
+              {data.doctor?.bio ??
+                'Vedic Skin Aesthetics is dedicated to personalised skin, hair and aesthetic care — enhancing natural beauty through professional consultation and customised care solutions.'}
+            </p>
             {data.doctor?.philosophy && (
               <blockquote className="mt-6 border-l-2 border-gold pl-5 font-serif italic text-coal text-lg leading-relaxed">
                 {data.doctor.philosophy}
               </blockquote>
             )}
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Link to="/doctor" className="btn-primary">Read More</Link>
-              <Link
-                to="/appointment"
-                className="btn-outline"
-              >
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link to="/doctor" className="btn-primary">View Profile</Link>
+              <Link to="/appointment" className="btn-outline">
                 Book Consultation
               </Link>
             </div>
