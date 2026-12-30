@@ -14,6 +14,7 @@ import {
   Route,
   Star,
   CheckCircle2,
+  MessageCircle,
 } from 'lucide-react'
 import { PageShell } from '../layouts/PageShell'
 import { Reveal } from '../components/Reveal'
@@ -72,6 +73,7 @@ export default function Home() {
   const copyY = useTransform(scrollYProgress, [0, 1], [0, 50])
   const heroFade = useTransform(scrollYProgress, [0.45, 0.95], [1, 0])
   const s = data.settings
+  const wa = s?.whatsapp?.replace(/\D/g, '')
   const featured = data.treatments.slice(0, 4)
   const testimonials = data.testimonials.slice(0, 3)
   const gallery = data.gallery.slice(0, 4)
@@ -81,24 +83,14 @@ export default function Home() {
     <PageShell>
       {/* ============ HERO ============ */}
       <section ref={heroRef} className="relative overflow-hidden bg-cream">
-        {/* ambient glows */}
-        <div
-          className="absolute -top-40 -right-40 w-[560px] h-[560px] rounded-full opacity-40 blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #A89F8C 0%, transparent 65%)' }}
-        />
-        <div
-          className="absolute -bottom-40 -left-40 w-[480px] h-[480px] rounded-full opacity-30 blur-3xl pointer-events-none"
-          style={{ background: 'radial-gradient(circle, #5C6B56 0%, transparent 65%)' }}
-        />
-
-        <div className="container-x relative grid lg:grid-cols-2 gap-12 items-center min-h-[calc(100svh-140px)] py-10 md:py-14">
+        <div className="container-x relative grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-center min-h-[calc(100svh-118px)] py-8 md:py-10">
           {/* Copy */}
-          <motion.div style={{ y: copyY, opacity: heroFade }}>
+          <motion.div style={{ y: copyY, opacity: heroFade }} className="max-w-xl">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease }}
-              className="flex items-center gap-4 mb-7"
+              className="flex items-center gap-4 mb-6"
             >
               <span className="h-px w-12 bg-gold" />
               <p className="eyebrow">Skin · Hair · Aesthetics</p>
@@ -108,10 +100,12 @@ export default function Home() {
               initial={{ opacity: 0, y: 36 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.1, ease }}
-              className="font-serif text-fluid-display text-dark text-balance"
+              className="font-serif text-dark"
             >
-              Reveal Your Natural Beauty.
-              <span className="block italic text-gradient-gold mt-2">
+              <span className="block text-fluid-display leading-[1.02] tracking-[-0.02em]">
+                Reveal Your Natural Beauty.
+              </span>
+              <span className="block italic text-fluid-display-sm text-primary mt-2">
                 Rediscover Your Confidence.
               </span>
             </motion.h1>
@@ -120,7 +114,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.3, ease }}
-              className="mt-7 text-dark text-lg font-medium max-w-xl leading-relaxed text-pretty"
+              className="mt-6 text-dark text-base md:text-lg font-normal max-w-lg leading-relaxed"
             >
               Personalised skin, hair and wellness care — led by a qualified
               cosmetologist, trichologist and nutritionist. No templates.
@@ -131,14 +125,25 @@ export default function Home() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.45, ease }}
-              className="mt-10 flex flex-wrap gap-4"
+              className="mt-8 flex flex-wrap gap-4"
             >
               <Link to="/appointment" className="btn-primary">
                 Book an Appointment <CalendarCheck size={16} />
               </Link>
-              <Link to="/treatments" className="btn-outline">
-                Explore Treatments
-              </Link>
+              {wa ? (
+                <a
+                  href={`https://wa.me/${wa}?text=${encodeURIComponent('Hello Vedic Skin Aesthetics, I would like to book a consultation.')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-outline"
+                >
+                  <MessageCircle size={16} /> WhatsApp
+                </a>
+              ) : (
+                <Link to="/treatments" className="btn-outline">
+                  Explore Treatments
+                </Link>
+              )}
             </motion.div>
 
             {/* Trust strip — rating + credentials in one clean row */}
@@ -146,7 +151,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6, ease }}
-              className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-3"
+              className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3"
             >
               {data.testimonials.length > 0 && (
                 <Link to="/reviews" className="group flex items-center gap-2.5">
@@ -179,84 +184,22 @@ export default function Home() {
             </motion.div>
           </motion.div>
 
-          {/* Visual composition */}
+          {/* Doctor portrait — clean frame, no overlapping decorations */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: 0.35, ease }}
             className="relative hidden sm:block"
           >
-            <motion.div style={{ y: visualY }} className="relative max-w-lg mx-auto">
-              {/* offset frame */}
-              <div className="absolute -inset-3 border border-gold/40 rounded-[2rem] translate-x-5 translate-y-5" />
-              {/* main image */}
-              <div className="relative rounded-[2rem] overflow-hidden h-[400px] sm:h-[480px] lg:h-[540px] max-h-[calc(100svh-180px)] shadow-2xl">
-                <img
-                  src="/images/dr_samiksha_website_portrait_4x5.jpg"
-                  alt={data.doctor?.name ?? 'Drx Samiksha Godge — Vedic Skin Aesthetics'}
-                  className="w-full h-full object-cover object-top"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-dark/40 via-transparent to-transparent" />
-              </div>
-              {/* secondary image */}
-              <div className="absolute -bottom-10 -left-10 w-44 h-56 rounded-3xl overflow-hidden border-4 border-cream shadow-xl animate-float-slow">
-                <img
-                  src={data.gallery[1]?.image_url || data.treatments[0]?.image_url}
-                  alt="Treatment"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              {/* floating badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.9, duration: 0.8, ease }}
-                className="absolute -top-6 -right-4 card px-5 py-4 flex items-center gap-3 animate-float"
-              >
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                  <Award size={18} />
-                </div>
-                <div>
-                  <p className="font-serif text-dark text-lg leading-none">Expert Care</p>
-                  <p className="text-[10px] tracking-[0.2em] uppercase text-bronze font-medium mt-1">
-                    Skin · Hair · Wellness
-                  </p>
-                </div>
-              </motion.div>
-              {/* rating chip */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.1, duration: 0.8, ease }}
-                className="absolute top-8 -left-8 card px-4 py-3 flex items-center gap-2 shadow-lg animate-float-slow"
-              >
-                <div className="flex gap-0.5 text-gold">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={12} className="fill-gold" />
-                  ))}
-                </div>
-                <span className="text-[11px] font-medium text-coal">Client Trusted</span>
-              </motion.div>
-            </motion.div>
+            <div className="relative w-full max-w-[480px] ml-auto rounded-[1.75rem] overflow-hidden shadow-xl ring-1 ring-dark/5">
+              <img
+                src="/images/dr_samiksha_website_portrait_4x5.jpg"
+                alt={data.doctor?.name ?? 'Drx Samiksha Godge — Vedic Skin Aesthetics'}
+                className="w-full h-[440px] md:h-[500px] lg:h-[540px] max-h-[calc(100svh-160px)] object-cover object-[center_18%]"
+              />
+            </div>
           </motion.div>
         </div>
-
-        <motion.a
-          href="#welcome"
-          aria-label="Scroll down"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.4, duration: 1 }}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 text-muted hover:text-primary transition-colors"
-        >
-          <motion.span
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-            className="block"
-          >
-            <ArrowDown size={22} />
-          </motion.span>
-        </motion.a>
       </section>
 
       {/* ============ MARQUEE ============ */}
