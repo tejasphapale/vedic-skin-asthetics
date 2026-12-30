@@ -25,7 +25,7 @@ export default function Doctor() {
           <Reveal>
             <div className="relative max-w-md mx-auto md:mx-0">
               <div className="absolute -inset-4 border border-gold/40 -translate-x-4 translate-y-4 rounded-3xl" />
-              <img src={d.photo_url} alt={d.name} className="relative w-full aspect-[3/4] object-cover rounded-3xl" />
+              <img src={d.photo_url || '/images/dr_samiksha_website_portrait_4x5.jpg'} alt={d.name} className="relative w-full aspect-[3/4] object-cover object-top rounded-3xl" />
               <div className="absolute bottom-0 inset-x-0 bg-dark/85 backdrop-blur-sm text-cream p-6 rounded-b-3xl">
                 <h2 className="font-serif text-3xl">{d.name}</h2>
                 <p className="text-gold text-xs tracking-widest uppercase mt-1">Lead Consultant</p>

@@ -192,9 +192,9 @@ export default function Home() {
               {/* main image */}
               <div className="relative rounded-[2rem] overflow-hidden aspect-[4/5] shadow-2xl">
                 <img
-                  src={data.doctor?.photo_url || data.gallery[0]?.image_url}
-                  alt={data.doctor?.name ?? 'Vedic Skin Aesthetics'}
-                  className="w-full h-full object-cover"
+                  src="/images/dr_samiksha_website_portrait_4x5.jpg"
+                  alt={data.doctor?.name ?? 'Drx Samiksha Godge — Vedic Skin Aesthetics'}
+                  className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/40 via-transparent to-transparent" />
               </div>
@@ -293,13 +293,13 @@ export default function Home() {
           <Reveal className="relative">
             <div className="grid grid-cols-2 gap-4">
               <img
-                src={data.doctor?.photo_url || data.gallery[0]?.image_url}
+                src="/images/dr_samiksha_website_portrait_4x5.jpg"
                 alt="Inside Vedic Skin Aesthetics"
                 className="w-full h-72 md:h-80 object-cover rounded-3xl"
                 loading="lazy"
               />
               <img
-                src={data.gallery[1]?.image_url || data.gallery[0]?.image_url}
+                src={data.gallery[1]?.image_url || '/images/dr_samiksha_website_portrait_4x5.jpg'}
                 alt="Clinic ambience"
                 className="w-full h-72 md:h-80 object-cover rounded-3xl mt-10"
                 loading="lazy"
@@ -524,7 +524,7 @@ export default function Home() {
             <div className="relative max-w-md mx-auto">
               <div className="absolute -inset-4 border border-gold/40 -translate-x-4 translate-y-4 rounded-3xl" />
               <img
-                src={data.doctor?.photo_url}
+                src={data.doctor?.photo_url || '/images/dr_samiksha_website_portrait_4x5.jpg'}
                 alt={data.doctor?.name ?? 'Doctor'}
                 className="relative w-full aspect-[3/4] object-cover rounded-3xl"
                 loading="lazy"

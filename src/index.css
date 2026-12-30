@@ -65,7 +65,7 @@ body::after {
     @apply py-16 md:py-20;
   }
   .container-x {
-    @apply max-w-[1240px] mx-auto px-5 md:px-8;
+    @apply max-w-[1200px] mx-auto px-5 md:px-8;
   }
   .eyebrow {
     @apply text-xs tracking-[0.35em] uppercase text-bronze font-medium;

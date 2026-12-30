@@ -5,18 +5,18 @@ export default {
     extend: {
       colors: {
         // Premium medical-aesthetics palette
-        primary: '#71816B',        // muted green — accents, links, CTAs
-        'primary-dark': '#5C6B56', // deeper sage for hover states
-        gold: '#A89F8C',           // soft stone — restrained warm accent
-        bronze: '#7D7663',         // muted taupe
-        cream: '#F8F7F3',          // warm ivory — app background
+        primary: '#173F2A',        // deep clinic green — accents, links, CTAs
+        'primary-dark': '#31583C', // secondary green — hover states
+        gold: '#C5A15A',           // champagne gold — restrained warm accent
+        bronze: '#8A6D3B',         // muted bronze for eyebrow labels
+        cream: '#FAF7F0',          // warm cream — app background
         white: '#FFFFFF',
-        dark: '#242722',           // charcoal — headings & strong text
-        coal: '#3A3D34',           // deep sage-charcoal
-        cocoa: '#4C5044',          // secondary dark text
-        muted: '#777970',          // secondary text
-        sage: '#E8E9DF',           // soft sage — section backgrounds
-        line: '#E4E4DA',           // hairline borders
+        dark: '#252525',           // near-black — headings & strong text
+        coal: '#3D3A33',           // deep warm charcoal
+        cocoa: '#4A463C',          // secondary dark text
+        muted: '#777777',          // secondary text
+        sage: '#EFEAE0',           // soft neutral — section backgrounds
+        line: '#E9E3D8',           // hairline borders
       },
       fontFamily: {
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
