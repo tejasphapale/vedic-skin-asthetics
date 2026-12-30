@@ -19,16 +19,16 @@ export const DUMMY_DATA: SiteData = {
     timings: 'Mon – Sat: 10:00 AM – 7:00 PM\nSunday: Closed',
     seo_title: 'Vedic Skin Aesthetics | Skin, Hair & Wellness Clinic',
     seo_description:
-      'Vedic Skin Aesthetics offers personalised skin care, hair care, cosmetology and nutrition consultations led by Drx Samiksha Godge.',
+      'Vedic Skin Aesthetics offers personalised skin care, hair care, cosmetology and nutrition consultations led by Drx. Samiksha Godge.',
     show_price_list: false,
     announcement: '',
   },
   doctor: {
     id: 'default-doctor',
-    name: 'Drx Samiksha Godge',
+    name: 'Drx. Samiksha Godge',
     credentials: ['B.Pharmacy', 'Cosmetologist', 'Trichologist', 'Nutritionist'],
     photo_url: img('photo-1559839734-2b71ea197ec2', 900),
-    bio: 'Drx Samiksha Godge leads Vedic Skin Aesthetics with a personalised, wellness-first approach to skin, hair and nutrition care. With qualifications spanning pharmacy, cosmetology, trichology and nutrition, she believes every client deserves care designed around their unique skin, hair and lifestyle.',
+    bio: 'Drx. Samiksha Godge leads Vedic Skin Aesthetics with a personalised, wellness-first approach to skin, hair and nutrition care. With qualifications spanning pharmacy, cosmetology, trichology and nutrition, she believes every client deserves care designed around their unique skin, hair and lifestyle.',
     expertise: [
       'Personalised skin assessment and care planning',
       'Hair and scalp wellness',
@@ -130,7 +130,7 @@ export const DUMMY_DATA: SiteData = {
   team: [
     {
       id: 'tm1',
-      name: 'Drx Samiksha Godge',
+      name: 'Drx. Samiksha Godge',
       qualification: 'B.Pharmacy, Cosmetologist, Trichologist, Nutritionist',
       designation: 'Founder & Lead Consultant',
       bio: 'Leads the clinic with a personalised, wellness-first approach to skin, hair and nutrition care.',

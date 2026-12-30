@@ -74,11 +74,17 @@ export async function fetchSiteData(): Promise<SiteData> {
       ),
     ])
 
+  // Standard title is "Drx." — normalise any "Dr." prefix from the database
+  // so every public surface shows the professional spelling consistently.
+  const drx = (name: string) => name.replace(/^Drx?\.?\s+/i, 'Drx. ')
+  const resolvedDoctor = doctor ?? DUMMY_DATA.doctor
+  const resolvedTeam = team.length ? team : DUMMY_DATA.team
+
   return {
     settings: settings ?? DUMMY_DATA.settings,
-    doctor: doctor ?? DUMMY_DATA.doctor,
+    doctor: resolvedDoctor ? { ...resolvedDoctor, name: drx(resolvedDoctor.name) } : resolvedDoctor,
     treatments: treatments.length ? treatments : DUMMY_DATA.treatments,
-    team: team.length ? team : DUMMY_DATA.team,
+    team: resolvedTeam.map((m) => ({ ...m, name: drx(m.name) })),
     testimonials: testimonials.length ? testimonials : DUMMY_DATA.testimonials,
     gallery: gallery.length ? gallery : DUMMY_DATA.gallery,
     awards,
