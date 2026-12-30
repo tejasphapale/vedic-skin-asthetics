@@ -108,7 +108,7 @@ export default function Appointment() {
         <div className="container-x grid lg:grid-cols-5 gap-12">
           {/* Form */}
           <Reveal className="lg:col-span-3">
-            <img src="/images/vedic-skin-aesthetics-logo.png" alt="Vedic Skin Aesthetics" className="h-16 w-auto mb-8" />
+            <img src="/images/vedic-logo.png" alt="Vedic Skin Aesthetics" className="h-16 w-auto mb-8" />
             <h1 className="font-serif text-fluid-display text-dark">Book Your Appointment</h1>
             <p className="mt-4 text-coal leading-relaxed">
               Share your details and our team will reach out to confirm your slot. Appointments are
@@ -148,7 +148,7 @@ export default function Appointment() {
                 {errors.treatment_type && <p className="text-red-600 text-xs mt-1">{errors.treatment_type}</p>}
               </div>
               <div>
-                <label className="label-field">Preferred Doctor <span className="text-muted font-normal">(optional)</span></label>
+                <label className="label-field">Preferred Consultant <span className="text-muted font-normal">(optional)</span></label>
                 <select name="preferred_doctor" className="input-field" value={form.preferred_doctor} onChange={set('preferred_doctor')}>
                   <option value="">No preference</option>
                   {data.doctor?.name && <option value={data.doctor.name}>{data.doctor.name}</option>}

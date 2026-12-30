@@ -12,7 +12,7 @@ export default function Doctor() {
     return (
       <PageShell>
         <section className="section-padding pt-24 text-center">
-          <h1 className="font-serif text-4xl text-dark">Doctor profile coming soon</h1>
+          <h1 className="font-serif text-4xl text-dark">Consultant profile coming soon</h1>
         </section>
       </PageShell>
     )
@@ -35,7 +35,7 @@ export default function Doctor() {
 
           <div>
             <Reveal>
-              <p className="eyebrow mb-4">About the Doctor</p>
+              <p className="eyebrow mb-4">About Your Consultant</p>
               <h1 className="font-serif text-fluid-display text-dark">{d.name}</h1>
               <div className="flex flex-wrap gap-2 mt-5">
                 {d.credentials.map((c) => (

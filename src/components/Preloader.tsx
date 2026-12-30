@@ -28,7 +28,7 @@ export function Preloader() {
           style={{ width: 96, height: 96 }}
         />
         <motion.img
-          src="/images/vedic-skin-aesthetics-logo.png"
+          src="/images/vedic-logo.png"
           alt=""
           className="h-20 w-auto object-contain"
           initial={{ opacity: 0, scale: 0.85 }}

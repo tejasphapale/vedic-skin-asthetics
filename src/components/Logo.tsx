@@ -15,7 +15,7 @@ export function Logo({
   return (
     <Link to="/" className={`flex items-center gap-2.5 group ${className}`} aria-label={name}>
       <img
-        src="/images/vedic-skin-aesthetics-logo.png"
+        src="/images/vedic-logo.png"
         alt={name}
         className={`${compact ? 'h-9' : 'h-12'} w-auto object-contain transition-transform duration-300 group-hover:scale-105`}
         onError={(e) => {

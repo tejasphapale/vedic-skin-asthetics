@@ -6,7 +6,7 @@ import { useSiteData } from '../context/SiteDataContext'
 const explore = [
   ['/', 'Home'],
   ['/about', 'About Us'],
-  ['/doctor', 'Meet the Doctor'],
+  ['/doctor', 'Our Consultant'],
   ['/treatments', 'Treatments'],
   ['/team', 'Our Team'],
   ['/gallery', 'Gallery'],
