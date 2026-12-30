@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Bot, Send, X, MessageSquareText, RotateCcw } from 'lucide-react'
 import { useSiteData } from '../context/SiteDataContext'
@@ -385,7 +386,20 @@ export function Chatbot() {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' })
   }, [msgs, typing, chips, open])
 
-  return (
+  // Escape closes chat; lock background scroll while open
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
+    }
+  }, [open])
+
+  return createPortal(
     <>
       {/* Chat bubble */}
       <motion.button
@@ -405,12 +419,21 @@ export function Chatbot() {
       {/* Chat panel */}
       <AnimatePresence>
         {open && (
+          <>
+          {/* Backdrop — blocks all background interaction */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-[9998] bg-dark/30 backdrop-blur-[2px]"
+          />
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.95 }}
             transition={{ duration: 0.3, ease }}
-            className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-[400px] h-[560px] md:h-[600px] max-h-[calc(100dvh-8rem)] flex flex-col overflow-hidden rounded-3xl border border-gold/30 shadow-2xl bg-white max-sm:top-16 max-sm:bottom-3 max-sm:left-3 max-sm:right-3 max-sm:w-auto max-sm:max-w-none max-sm:h-auto max-sm:max-h-none max-sm:rounded-2xl"
+            className="fixed z-[9999] flex flex-col overflow-hidden rounded-3xl border border-gold/30 shadow-2xl bg-white right-6 bottom-4 w-[400px] max-w-[calc(100vw-3rem)] h-[min(620px,calc(100dvh-32px))] max-sm:inset-0 max-sm:w-full max-sm:h-[100dvh] max-sm:max-h-none max-sm:rounded-none max-sm:right-0 max-sm:bottom-0"
           >
             {/* Header */}
             <div className="bg-primary text-cream px-5 py-4 flex items-center gap-3 shrink-0">
@@ -518,8 +541,10 @@ export function Chatbot() {
               </button>
             </form>
           </motion.div>
+          </>
         )}
       </AnimatePresence>
-    </>
+    </>,
+    document.body,
   )
 }
