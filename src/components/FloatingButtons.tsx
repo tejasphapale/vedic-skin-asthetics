@@ -5,18 +5,24 @@ import { useSiteData } from '../context/SiteDataContext'
 
 export function FloatingButtons() {
   const [showTop, setShowTop] = useState(false)
+  const [chatOpen, setChatOpen] = useState(false)
   const { data } = useSiteData()
   const wa = data.settings?.whatsapp?.replace(/\D/g, '')
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 500)
+    const onChat = (e: Event) => setChatOpen(Boolean((e as CustomEvent).detail))
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('chatbot:open', onChat)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('chatbot:open', onChat)
+    }
   }, [])
 
   return (
     <>
-      {wa && (
+      {wa && !chatOpen && (
         <motion.a
           href={`https://wa.me/${wa}?text=${encodeURIComponent('Hello, I would like to enquire about an appointment at Vedic Skin Aesthetics.')}`}
           target="_blank"

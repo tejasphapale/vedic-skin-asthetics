@@ -193,9 +193,9 @@ export default function Home() {
           >
             <div className="relative w-full max-w-[480px] ml-auto rounded-[1.75rem] overflow-hidden shadow-xl ring-1 ring-dark/5">
               <img
-                src="/images/dr_samiksha_website_portrait_4x5.jpg"
-                alt={data.doctor?.name ?? 'Drx Samiksha Godge — Vedic Skin Aesthetics'}
-                className="w-full h-[440px] md:h-[500px] lg:h-[540px] max-h-[calc(100svh-160px)] object-cover object-[center_18%]"
+                src="/images/hero-skincare.jpg"
+                alt="Professional skincare treatment at Vedic Skin Aesthetics"
+                className="w-full h-[440px] md:h-[500px] lg:h-[540px] max-h-[calc(100svh-160px)] object-cover object-center"
               />
             </div>
           </motion.div>
@@ -236,14 +236,14 @@ export default function Home() {
           <Reveal className="relative">
             <div className="grid grid-cols-2 gap-4">
               <img
-                src="/images/dr_samiksha_website_portrait_4x5.jpg"
-                alt="Inside Vedic Skin Aesthetics"
+                src="/images/welcome-treatment.jpg"
+                alt="Professional skincare treatment at Vedic Skin Aesthetics"
                 className="w-full h-72 md:h-80 object-cover rounded-3xl"
                 loading="lazy"
               />
               <img
-                src={data.gallery[1]?.image_url || '/images/dr_samiksha_website_portrait_4x5.jpg'}
-                alt="Clinic ambience"
+                src="/images/welcome-product.jpg"
+                alt="Premium skincare products"
                 className="w-full h-72 md:h-80 object-cover rounded-3xl mt-10"
                 loading="lazy"
               />

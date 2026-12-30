@@ -345,6 +345,11 @@ export function Chatbot() {
     handleUser(chip)
   }
 
+  // Notify floating buttons when chat opens/closes (WhatsApp hides while open)
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('chatbot:open', { detail: open }))
+  }, [open])
+
   // Greeting on first open
   useEffect(() => {
     if (open && !greetedRef.current) {
@@ -405,7 +410,7 @@ export function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.95 }}
             transition={{ duration: 0.3, ease }}
-            className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-[400px] h-[600px] max-h-[calc(100dvh-15rem)] flex flex-col overflow-hidden rounded-3xl border border-gold/30 shadow-2xl bg-white"
+            className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] max-w-[400px] h-[560px] md:h-[600px] max-h-[calc(100dvh-8rem)] flex flex-col overflow-hidden rounded-3xl border border-gold/30 shadow-2xl bg-white max-sm:top-16 max-sm:bottom-3 max-sm:left-3 max-sm:right-3 max-sm:w-auto max-sm:max-w-none max-sm:h-auto max-sm:max-h-none max-sm:rounded-2xl"
           >
             {/* Header */}
             <div className="bg-primary text-cream px-5 py-4 flex items-center gap-3 shrink-0">
@@ -439,7 +444,7 @@ export function Chatbot() {
             </div>
 
             {/* Messages */}
-            <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-cream/60">
+            <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-cream/60">
               {msgs.map((m) => (
                 <motion.div
                   key={m.id}
