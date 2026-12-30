@@ -23,7 +23,7 @@ export default {
         sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'fluid-display': ['clamp(2.25rem, 1.1rem + 4.2vw, 4.25rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+        'fluid-display': ['clamp(2.75rem, 4.5vw + 1rem, 4.25rem)', { lineHeight: '1.02', letterSpacing: '-0.02em' }],
         'fluid-h2': ['clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)', { lineHeight: '1.15', letterSpacing: '-0.015em' }],
         'fluid-h3': ['clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)', { lineHeight: '1.3' }],
       },

@@ -91,7 +91,7 @@ export default function Home() {
           style={{ background: 'radial-gradient(circle, #5C6B56 0%, transparent 65%)' }}
         />
 
-        <div className="container-x relative grid lg:grid-cols-2 gap-14 items-center min-h-[88svh] pt-10 pb-16 md:pt-14 md:pb-20">
+        <div className="container-x relative grid lg:grid-cols-2 gap-12 items-center min-h-[calc(100svh-140px)] py-10 md:py-14">
           {/* Copy */}
           <motion.div style={{ y: copyY, opacity: heroFade }}>
             <motion.div
@@ -190,7 +190,7 @@ export default function Home() {
               {/* offset frame */}
               <div className="absolute -inset-3 border border-gold/40 rounded-[2rem] translate-x-5 translate-y-5" />
               {/* main image */}
-              <div className="relative rounded-[2rem] overflow-hidden aspect-[4/5] shadow-2xl">
+              <div className="relative rounded-[2rem] overflow-hidden h-[400px] sm:h-[480px] lg:h-[540px] max-h-[calc(100svh-180px)] shadow-2xl">
                 <img
                   src="/images/dr_samiksha_website_portrait_4x5.jpg"
                   alt={data.doctor?.name ?? 'Drx Samiksha Godge — Vedic Skin Aesthetics'}
