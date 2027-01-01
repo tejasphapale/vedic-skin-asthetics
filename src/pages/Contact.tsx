@@ -3,6 +3,7 @@ import { PageShell } from '../layouts/PageShell'
 import { Reveal } from '../components/Reveal'
 import { useSiteData } from '../context/SiteDataContext'
 import { Phone, MessageCircle, Mail, MapPin, Clock, CheckCircle2 } from 'lucide-react'
+import { mapsSearchUrl, mapsEmbedUrl } from '../lib/maps'
 
 export default function Contact() {
   const { data } = useSiteData()
@@ -64,7 +65,14 @@ export default function Contact() {
                 <MapPin size={22} className="text-primary mt-1" />
                 <div>
                   <p className="text-xs tracking-widest uppercase text-muted">Address</p>
-                  <p className="font-serif text-xl text-dark">{s?.address}</p>
+                  <a
+                    href={mapsSearchUrl(s?.address ?? '')}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-serif text-xl text-dark hover:text-primary transition-colors whitespace-pre-line"
+                  >
+                    {s?.address}
+                  </a>
                   {s?.maps_url && (
                     <a href={s.maps_url} target="_blank" rel="noreferrer" className="text-sm text-primary underline mt-2 inline-block">Get Directions</a>
                   )}
@@ -82,12 +90,12 @@ export default function Contact() {
             </Reveal>
 
             {/* Map */}
-            {s?.maps_url && (
+            {(s?.maps_url || s?.address) && (
               <Reveal delay={0.25}>
                 <div className="card overflow-hidden">
                   <iframe
                     title="Clinic location"
-                    src={s.maps_url}
+                    src={mapsEmbedUrl(s.maps_url, s?.address)}
                     className="w-full h-64"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"

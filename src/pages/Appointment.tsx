@@ -6,6 +6,7 @@ import { Reveal } from '../components/Reveal'
 import { submitAppointment } from '../services/api'
 import { useSiteData } from '../context/SiteDataContext'
 import { CheckCircle2, AlertCircle, MessageCircle, Phone, Clock } from 'lucide-react'
+import { mapsSearchUrl } from '../lib/maps'
 
 export default function Appointment() {
   const { data } = useSiteData()
@@ -219,7 +220,14 @@ export default function Appointment() {
               </div>
               <div className="border-t border-gold/20 pt-6">
                 <h4 className="text-xs tracking-widest uppercase text-coal">Visit Us</h4>
-                <p className="mt-3 text-sm text-coal">{s?.address}</p>
+                <a
+                  href={mapsSearchUrl(s?.address ?? '')}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 text-sm text-coal hover:text-primary transition-colors whitespace-pre-line inline-block"
+                >
+                  {s?.address}
+                </a>
                 {s?.maps_url && (
                   <a href={s.maps_url} target="_blank" rel="noreferrer" className="text-sm text-primary underline mt-2 inline-block">Get Directions</a>
                 )}

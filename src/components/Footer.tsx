@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Instagram, Facebook, Youtube, Phone, Mail, MapPin, Clock, ArrowUpRight } from 'lucide-react'
 import { Logo } from './Logo'
 import { useSiteData } from '../context/SiteDataContext'
+import { mapsSearchUrl } from '../lib/maps'
 
 const explore = [
   ['/', 'Home'],
@@ -106,7 +107,14 @@ export function Footer() {
             {s?.address && (
               <li className="flex items-start gap-3">
                 <MapPin size={16} className="mt-0.5 text-gold shrink-0" />
-                <span className="text-cream/60">{s.address}</span>
+                <a
+                  href={mapsSearchUrl(s.address)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-cream/60 hover:text-gold transition-colors whitespace-pre-line"
+                >
+                  {s.address}
+                </a>
               </li>
             )}
           </ul>

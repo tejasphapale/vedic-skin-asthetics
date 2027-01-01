@@ -4,15 +4,17 @@
 -- All content below is editable placeholder content.
 -- ============================================================
 
-insert into public.clinic_settings (clinic_name, tagline, phone, whatsapp, email, address, maps_url, timings, seo_title, seo_description, show_price_list, announcement)
+insert into public.clinic_settings (clinic_name, tagline, phone, whatsapp, email, address, maps_url, instagram, timings, seo_title, seo_description, show_price_list, announcement)
 values (
   'Vedic Skin Aesthetics',
   'Reveal Your Natural Beauty. Rediscover Your Confidence.',
   '+91 00000 00000',
   '910000000000',
-  'hello@vedicskinaesthetics.in',
-  'Clinic address — update via admin dashboard',
-  'https://maps.google.com/',
+  'vedicskinaesthetics@gmail.com',
+  'Vedic Skin Aesthetics,' || E'\n' || 'Vishvanirmal Complex,' || E'\n' || 'Sadashiv Nagar,' || E'\n' || 'Near Pachore Hospital,' || E'\n' || 'Second Floor,' || E'\n' || 'Sangamner, Maharashtra, India.',
+  'https://www.google.com/maps/search/?api=1&query=' ||
+    'Vedic%20Skin%20Aesthetics%2C%20Vishvanirmal%20Complex%2C%20Sadashiv%20Nagar%2C%20Near%20Pachore%20Hospital%2C%20Second%20Floor%2C%20Sangamner%2C%20Maharashtra%2C%20India',
+  'https://www.instagram.com/vedic_skin_aesthetics/',
   'Mon – Sat: 10:00 AM – 7:00 PM' || E'\n' || 'Sunday: Closed',
   'Vedic Skin Aesthetics | Skin, Hair & Wellness Clinic',
   'Vedic Skin Aesthetics offers personalised skin care, hair care, cosmetology and nutrition consultations led by Drx Samiksha Godge.',

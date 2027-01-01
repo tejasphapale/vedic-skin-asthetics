@@ -10,10 +10,15 @@ export const DUMMY_DATA: SiteData = {
     tagline: 'Reveal Your Natural Beauty. Rediscover Your Confidence.',
     phone: '+91 73504 50278',
     whatsapp: '917350450278',
-    email: 'hello@vedicskinaesthetics.in',
-    address: 'Clinic address — update via admin dashboard',
-    maps_url: 'https://maps.google.com/',
-    instagram: 'https://instagram.com/',
+    email: 'vedicskinaesthetics@gmail.com',
+    address:
+      'Vedic Skin Aesthetics,\nVishvanirmal Complex,\nSadashiv Nagar,\nNear Pachore Hospital,\nSecond Floor,\nSangamner, Maharashtra, India.',
+    maps_url:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(
+        'Vedic Skin Aesthetics, Vishvanirmal Complex, Sadashiv Nagar, Near Pachore Hospital, Second Floor, Sangamner, Maharashtra, India',
+      ),
+    instagram: 'https://www.instagram.com/vedic_skin_aesthetics/',
     facebook: 'https://facebook.com/',
     youtube: 'https://youtube.com/',
     timings: 'Mon – Sat: 10:00 AM – 7:00 PM\nSunday: Closed',
