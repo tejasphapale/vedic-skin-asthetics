@@ -1,11 +1,28 @@
 -- ============================================================
 -- Official contact information update
 -- Run in the Supabase SQL Editor (dashboard).
--- Updates the single clinic_settings row with the clinic's
--- official email, full address, Google Maps search URL and
--- Instagram profile. These values remain editable afterwards
--- via the website admin dashboard (/admin → Settings).
+--
+-- 1) Grants SELECT on the public marketing-content tables to the
+--    anon role. The "public read" RLS policies already exist
+--    (0001_init.sql); 0007_rls.sql revoked the table-level grant,
+--    which silently forced the website onto bundled fallback data.
+--    appointments is intentionally NOT granted — patient PII stays
+--    behind the submit_booking/booking_status RPCs.
+-- 2) Updates the clinic_settings row with the clinic's official
+--    email, full address, Google Maps search URL and Instagram.
+--    Values remain editable via the admin dashboard (/admin).
 -- ============================================================
+
+grant select on
+  public.clinic_settings,
+  public.doctor_profiles,
+  public.treatments,
+  public.team_members,
+  public.testimonials,
+  public.gallery_images,
+  public.awards,
+  public.offers
+  to anon;
 
 update public.clinic_settings
 set
