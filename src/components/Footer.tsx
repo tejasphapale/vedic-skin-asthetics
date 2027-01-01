@@ -123,9 +123,13 @@ export function Footer() {
       <div className="border-t border-cream/10">
         <div className="container-x py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-cream/50">
           <p>© {year} {s?.clinic_name ?? 'Vedic Skin Aesthetics'}. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link to="/privacy" className="hover:text-gold transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-gold transition-colors">Terms & Conditions</Link>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <div className="flex gap-6">
+              <Link to="/privacy" className="hover:text-gold transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="hover:text-gold transition-colors">Terms & Conditions</Link>
+            </div>
+            <span className="hidden md:inline text-cream/20">|</span>
+            <span>Developed by Onethynk Techmedia</span>
           </div>
         </div>
       </div>

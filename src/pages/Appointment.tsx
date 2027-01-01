@@ -7,8 +7,6 @@ import { submitAppointment } from '../services/api'
 import { useSiteData } from '../context/SiteDataContext'
 import { CheckCircle2, AlertCircle, MessageCircle, Phone, Clock } from 'lucide-react'
 
-const timeSlots = ['10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM']
-
 export default function Appointment() {
   const { data } = useSiteData()
   const s = data.settings
@@ -20,7 +18,6 @@ export default function Appointment() {
     treatment_type: params.get('treatment') ?? '',
     preferred_doctor: '',
     preferred_date: '',
-    preferred_time: '',
     message: '',
     company: '', // honeypot — must remain empty
   })
@@ -49,7 +46,7 @@ export default function Appointment() {
     ev.preventDefault()
     if (!validate()) return
     setStatus('loading')
-    const res = await submitAppointment(form)
+    const res = await submitAppointment({ ...form, preferred_time: '' })
     if (res.ok) {
       setBookingRef(res.bookingRef ?? '')
       setStatus('success')
@@ -61,7 +58,7 @@ export default function Appointment() {
 
   const waNumber = s?.whatsapp?.replace(/\D/g, '')
   const waMessage = encodeURIComponent(
-    `Appointment Enquiry — Vedic Skin Aesthetics\nName: ${form.full_name || '-'}\nMobile: ${form.mobile || '-'}\nEmail: ${form.email || '-'}\nConsultation: ${form.treatment_type || '-'}\nPreferred Date: ${form.preferred_date || '-'}\nPreferred Time: ${form.preferred_time || '-'}\nMessage: ${form.message || '-'}`,
+    `Appointment Enquiry — Vedic Skin Aesthetics\nName: ${form.full_name || '-'}\nMobile: ${form.mobile || '-'}\nEmail: ${form.email || '-'}\nConsultation: ${form.treatment_type || '-'}\nPreferred Date: ${form.preferred_date || '-'}\nMessage: ${form.message || '-'}`,
   )
 
   const treatmentOptions = ['General Consultation', 'Skin Care Consultation', 'Hair & Scalp Consultation', 'Trichology Consultation', 'Nutrition Consultation', 'Cosmetology Consultation']
@@ -88,12 +85,12 @@ export default function Appointment() {
               </p>
             )}
             <p className="mt-4 text-coal leading-relaxed">
-              Thank you, {form.full_name}. Your appointment enquiry has been received. Our team will
-              contact you shortly to confirm your appointment. This is an enquiry request and will be
-              confirmed by the clinic.
+              Your appointment request has been submitted successfully. Our clinic team will
+              review your preferred date and contact you to confirm the appointment time. This is
+              a request and will be confirmed by the clinic.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <button onClick={() => { setStatus('idle'); setForm({ ...form, preferred_date: '', preferred_time: '', message: '' }) }} className="btn-outline">Submit Another Enquiry</button>
+              <button onClick={() => { setStatus('idle'); setForm({ ...form, preferred_date: '', message: '' }) }} className="btn-outline">Submit Another Enquiry</button>
               <Link to="/" className="btn-primary">Back to Home</Link>
             </div>
           </div>
@@ -155,19 +152,11 @@ export default function Appointment() {
                   {data.team.map((m) => <option key={m.id} value={m.name}>{m.name}{m.designation ? ` — ${m.designation}` : ''}</option>)}
                 </select>
               </div>
-              <div className="grid sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="label-field">Preferred Date *</label>
-                  <input name="preferred_date" type="date" className="input-field" value={form.preferred_date} onChange={set('preferred_date')} min={new Date().toISOString().split('T')[0]} autoComplete="off" />
-                  {errors.preferred_date && <p className="text-red-600 text-xs mt-1">{errors.preferred_date}</p>}
-                </div>
-                <div>
-                  <label className="label-field">Preferred Time</label>
-                  <select name="preferred_time" className="input-field" value={form.preferred_time} onChange={set('preferred_time')}>
-                    <option value="">Any time</option>
-                    {timeSlots.map((t) => <option key={t} value={t}>{t}</option>)}
-                  </select>
-                </div>
+              <div>
+                <label className="label-field">Preferred Date *</label>
+                <input name="preferred_date" type="date" className="input-field" value={form.preferred_date} onChange={set('preferred_date')} min={new Date().toISOString().split('T')[0]} autoComplete="off" />
+                {errors.preferred_date && <p className="text-red-600 text-xs mt-1">{errors.preferred_date}</p>}
+                <p className="text-xs text-muted mt-1">Our team will confirm your appointment date and time after reviewing your request.</p>
               </div>
               <div>
                 <label className="label-field">Additional Message</label>

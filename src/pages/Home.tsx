@@ -35,7 +35,7 @@ const steps = [
   {
     icon: CalendarCheck,
     title: 'Book a Consultation',
-    text: 'Choose a time that suits you. Every first visit begins with a relaxed, unhurried conversation about your concerns.',
+    text: 'Share your preferred date and our team will confirm a time that suits you. Every first visit begins with a relaxed, unhurried conversation about your concerns.',
   },
   {
     icon: ClipboardList,

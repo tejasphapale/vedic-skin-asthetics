@@ -21,7 +21,6 @@ type Step =
   | 'treatment'
   | 'treatmentOther'
   | 'date'
-  | 'time'
   | 'message'
   | 'confirm'
   | 'done'
@@ -31,7 +30,6 @@ interface Booking {
   mobile: string
   treatment: string
   dateIso: string | null
-  time: string
   message: string
 }
 
@@ -40,14 +38,12 @@ const freshBooking = (): Booking => ({
   mobile: '',
   treatment: '',
   dateIso: null,
-  time: '',
   message: '',
 })
 
 export const OPEN_CHAT_EVENT = 'vedic:open-chat'
 
 const MENU_CHIPS = ['Book Appointment', 'Our Treatments', 'Clinic Timings', 'Contact Us']
-const TIME_CHIPS = ['10:00 AM', '12:00 PM', '02:00 PM', '04:00 PM', '06:00 PM', 'Any time']
 
 const toISO = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -162,7 +158,7 @@ export function Chatbot() {
         email: '',
         treatment_type: b.treatment,
         preferred_date: b.dateIso ?? '',
-        preferred_time: b.time,
+        preferred_time: '',
         message: b.message,
         source: 'website_chatbot',
         consent: true, // user explicitly tapped "Confirm Booking" after reviewing details
@@ -170,7 +166,7 @@ export function Chatbot() {
       if (res.ok) {
         push(
           'bot',
-          `Thank you, ${b.name}! Your appointment request has been received.\nOur team will call ${b.mobile} to confirm your slot — this is an enquiry and will be confirmed by the clinic.`,
+          `Thank you, ${b.name}! Your appointment request has been submitted successfully.\nOur clinic team will review your preferred date and contact you on ${b.mobile} to confirm the appointment time.`,
         )
         setChips(['Book Another Appointment', 'Chat on WhatsApp'])
       } else {
@@ -289,14 +285,8 @@ export function Chatbot() {
           return
         }
         b.dateIso = text.toLowerCase() === 'flexible' ? null : iso
-        stepRef.current = 'time'
-        botSay('Perfect. What time of day suits you best?', TIME_CHIPS, 500)
-        return
-      }
-      case 'time': {
-        b.time = text
         stepRef.current = 'message'
-        botSay('Almost done — anything specific you would like us to know?', ['Skip'], 500)
+        botSay('Perfect. Our team will call you to confirm the appointment time. Anything specific you would like us to know?', ['Skip'], 500)
         return
       }
       case 'message': {
@@ -306,7 +296,7 @@ export function Chatbot() {
           ? new Date(b.dateIso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
           : 'Flexible'
         botSay(
-          `Please confirm your booking:\n\nName: ${b.name}\nMobile: ${b.mobile}\nConsultation: ${b.treatment}\nDate: ${dateLabel}\nTime: ${b.time}${b.message ? `\nNote: ${b.message}` : ''}\n\nBy tapping "Confirm Booking" you agree to be contacted by Vedic Skin Aesthetics regarding this appointment enquiry.`,
+          `Please confirm your booking request:\n\nName: ${b.name}\nMobile: ${b.mobile}\nConsultation: ${b.treatment}\nPreferred Date: ${dateLabel}${b.message ? `\nNote: ${b.message}` : ''}\n\nOur team will contact you to confirm the appointment date and time. By tapping "Confirm Booking" you agree to be contacted by Vedic Skin Aesthetics regarding this enquiry.`,
           ['Confirm Booking', 'Start Over'],
           600,
         )
