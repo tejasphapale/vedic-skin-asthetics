@@ -9,7 +9,6 @@ const explore = [
   ['/about', 'About Us'],
   ['/doctor', 'Our Consultant'],
   ['/treatments', 'Treatments'],
-  ['/team', 'Our Team'],
   ['/gallery', 'Gallery'],
   ['/reviews', 'Client Reviews'],
   ['/contact', 'Contact'],

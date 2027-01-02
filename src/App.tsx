@@ -13,7 +13,6 @@ import About from './pages/About'
 import Doctor from './pages/Doctor'
 import Treatments from './pages/Treatments'
 import TreatmentDetail from './pages/TreatmentDetail'
-import Team from './pages/Team'
 import Awards from './pages/Awards'
 import Gallery from './pages/Gallery'
 import Reviews from './pages/Reviews'
@@ -49,16 +48,20 @@ function Seo() {
 function SiteLoader() {
   const { loading } = useSiteData()
   const [minElapsed, setMinElapsed] = useState(false)
+  const [maxElapsed, setMaxElapsed] = useState(false)
   const [visible, setVisible] = useState(true)
 
+  // Minimum branded intro (~3s) so the loader feels intentional, plus a hard
+  // cap so a slow/failed data fetch can never trap the user on the loader.
   useEffect(() => {
-    const t = setTimeout(() => setMinElapsed(true), 1100)
-    return () => clearTimeout(t)
+    const t = setTimeout(() => setMinElapsed(true), 3000)
+    const cap = setTimeout(() => setMaxElapsed(true), 4500)
+    return () => { clearTimeout(t); clearTimeout(cap) }
   }, [])
 
   useEffect(() => {
-    if (!loading && minElapsed) setVisible(false)
-  }, [loading, minElapsed])
+    if ((!loading && minElapsed) || maxElapsed) setVisible(false)
+  }, [loading, minElapsed, maxElapsed])
 
   return (
     <AnimatePresence>
@@ -91,7 +94,7 @@ function AnimatedRoutes() {
           <Route path="/doctor" element={<Doctor />} />
           <Route path="/treatments" element={<Treatments />} />
           <Route path="/treatments/:slug" element={<TreatmentDetail />} />
-          <Route path="/team" element={<Team />} />
+          <Route path="/team" element={<Navigate to="/" replace />} />
           <Route path="/awards" element={<Awards />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/reviews" element={<Reviews />} />

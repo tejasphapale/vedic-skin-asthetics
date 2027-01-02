@@ -15,8 +15,14 @@ import {
   Star,
   CheckCircle2,
   MessageCircle,
+  MapPin,
+  Phone,
+  Mail,
+  Instagram,
+  Clock,
 } from 'lucide-react'
 import { PageShell } from '../layouts/PageShell'
+import { mapsSearchUrl } from '../lib/maps'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { useSiteData } from '../context/SiteDataContext'
@@ -694,8 +700,77 @@ export default function Home() {
         </section>
       )}
 
+      {/* ============ VISIT US ============ */}
+      <section className="section-padding bg-white">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Find Us"
+            title="Visit the Clinic"
+            subtitle="Located in Sangamner — walk-ins welcome, appointments recommended."
+          />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {s?.address && (
+              <Reveal>
+                <a
+                  href={mapsSearchUrl(s.address)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="card card-lift h-full p-6 flex flex-col gap-3 group"
+                >
+                  <MapPin size={20} className="text-primary" />
+                  <h3 className="font-serif text-lg text-dark">Clinic Address</h3>
+                  <p className="text-sm text-coal leading-relaxed whitespace-pre-line flex-1">{s.address}</p>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] uppercase text-primary font-medium">
+                    Get Directions <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </a>
+              </Reveal>
+            )}
+            {s?.phone && (
+              <Reveal delay={0.06}>
+                <a href={`tel:${s.phone.replace(/\s/g, '')}`} className="card card-lift h-full p-6 flex flex-col gap-3 group">
+                  <Phone size={20} className="text-primary" />
+                  <h3 className="font-serif text-lg text-dark">Call Us</h3>
+                  <p className="text-sm text-coal leading-relaxed flex-1">{s.phone}</p>
+                  <span className="text-[11px] tracking-[0.18em] uppercase text-primary font-medium">Tap to call</span>
+                </a>
+              </Reveal>
+            )}
+            {s?.email && (
+              <Reveal delay={0.12}>
+                <a href={`mailto:${s.email}`} className="card card-lift h-full p-6 flex flex-col gap-3 group">
+                  <Mail size={20} className="text-primary" />
+                  <h3 className="font-serif text-lg text-dark">Email</h3>
+                  <p className="text-sm text-coal leading-relaxed flex-1 break-all">{s.email}</p>
+                  <span className="text-[11px] tracking-[0.18em] uppercase text-primary font-medium">Write to us</span>
+                </a>
+              </Reveal>
+            )}
+            {s?.instagram && (
+              <Reveal delay={0.18}>
+                <a href={s.instagram} target="_blank" rel="noreferrer" className="card card-lift h-full p-6 flex flex-col gap-3 group">
+                  <Instagram size={20} className="text-primary" />
+                  <h3 className="font-serif text-lg text-dark">Instagram</h3>
+                  <p className="text-sm text-coal leading-relaxed flex-1">@vedic_skin_aesthetics</p>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] uppercase text-primary font-medium">
+                    Follow us <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </a>
+              </Reveal>
+            )}
+          </div>
+          {s?.timings && (
+            <Reveal className="mt-8">
+              <p className="text-sm text-muted flex items-center gap-2 justify-center">
+                <Clock size={14} className="text-primary" /> {s.timings.split('\n')[0]}
+              </p>
+            </Reveal>
+          )}
+        </div>
+      </section>
+
       {/* ============ CTA ============ */}
-      <section className="relative py-28 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=80')" }}>
+      <section className="relative py-28 bg-cover bg-center" style={{ backgroundImage: "url('/images/hero-skincare.jpg')" }}>
         <div className="absolute inset-0 bg-primary/85" />
         <div className="container-x relative text-center">
           <Reveal>

@@ -10,7 +10,6 @@ const links = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/doctor', label: 'Consultant' },
-  { to: '/team', label: 'Team' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/reviews', label: 'Reviews' },
   { to: '/contact', label: 'Contact' },

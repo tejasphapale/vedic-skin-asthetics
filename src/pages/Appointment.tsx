@@ -150,7 +150,6 @@ export default function Appointment() {
                 <select name="preferred_doctor" className="input-field" value={form.preferred_doctor} onChange={set('preferred_doctor')}>
                   <option value="">No preference</option>
                   {data.doctor?.name && <option value={data.doctor.name}>{data.doctor.name}</option>}
-                  {data.team.map((m) => <option key={m.id} value={m.name}>{m.name}{m.designation ? ` — ${m.designation}` : ''}</option>)}
                 </select>
               </div>
               <div>
